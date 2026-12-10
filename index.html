@@ -4,132 +4,476 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vishal Bagul | Mechanical Engineer</title>
+
+<title>Vishal Bagul | Mechanical Design Portfolio</title>
 
 <style>
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --yellow: #facc15;
+    --black: #090909;
+    --card: #171717;
+    --grey: #a3a3a3;
 }
 
 body {
     font-family: Arial, sans-serif;
-    background: #0f172a;
+    background: var(--black);
     color: white;
+    line-height: 1.6;
 }
 
+/* NAVBAR */
+
 header {
-    padding: 25px 8%;
-    background: #111827;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    padding: 22px 8%;
+    background: #111;
+    border-bottom: 1px solid #292929;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
-header h2 {
-    color: #38bdf8;
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: var(--yellow);
+    letter-spacing: 1px;
 }
 
 nav a {
     color: white;
     text-decoration: none;
-    margin-left: 20px;
+    margin-left: 25px;
+    font-size: 14px;
+    transition: 0.3s;
 }
+
+nav a:hover {
+    color: var(--yellow);
+}
+
+/* HERO */
 
 .hero {
-    text-align: center;
-    padding: 110px 20px;
+    min-height: 580px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 100px 10%;
+    background:
+    radial-gradient(circle at 80% 50%, #29200a 0%, transparent 40%),
+    #090909;
 }
 
-.hero h1 {
-    font-size: 45px;
-    margin-bottom: 15px;
-}
-
-.hero span {
-    color: #38bdf8;
-}
-
-.hero p {
-    color: #cbd5e1;
-    font-size: 18px;
-    line-height: 1.7;
-}
-
-section {
-    padding: 60px 8%;
-}
-
-h2 {
-    color: #38bdf8;
-    margin-bottom: 25px;
-}
-
-.project {
-    background: #1e293b;
-    padding: 25px;
-    border-radius: 12px;
+.tag {
+    color: var(--yellow);
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: bold;
     margin-bottom: 20px;
 }
 
-.project p {
-    color: #cbd5e1;
-    margin-top: 10px;
+.hero h1 {
+    font-size: clamp(40px, 7vw, 75px);
+    line-height: 1.1;
+    max-width: 850px;
 }
+
+.hero h1 span {
+    color: var(--yellow);
+}
+
+.hero p {
+    color: var(--grey);
+    font-size: 17px;
+    margin-top: 25px;
+    max-width: 600px;
+}
+
+.buttons {
+    margin-top: 35px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    background: var(--yellow);
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+    margin-right: 12px;
+    border: 1px solid var(--yellow);
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: transparent;
+    color: var(--yellow);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--yellow);
+}
+
+/* SECTIONS */
+
+section {
+    padding: 85px 10%;
+}
+
+.section-label {
+    color: var(--yellow);
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.section-title {
+    font-size: 36px;
+    margin-bottom: 35px;
+}
+
+.section-title span {
+    color: var(--yellow);
+}
+
+/* ABOUT */
+
+.about-box {
+    background: var(--card);
+    padding: 35px;
+    border-left: 4px solid var(--yellow);
+    border-radius: 5px;
+}
+
+.about-box p {
+    color: #c4c4c4;
+    max-width: 850px;
+}
+
+/* SKILLS */
+
+.skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+}
+
+.skill {
+    background: var(--card);
+    padding: 25px;
+    border: 1px solid #292929;
+    transition: 0.3s;
+}
+
+.skill:hover {
+    border-color: var(--yellow);
+    transform: translateY(-5px);
+}
+
+.skill h3 {
+    color: var(--yellow);
+    margin-bottom: 8px;
+}
+
+.skill p {
+    color: var(--grey);
+    font-size: 14px;
+}
+
+/* PROJECTS */
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 22px;
+}
+
+.project {
+    background: var(--card);
+    border: 1px solid #292929;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.project:hover {
+    transform: translateY(-6px);
+    border-color: var(--yellow);
+}
+
+.project-image {
+    height: 190px;
+    background: #252525;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--yellow);
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.project-info {
+    padding: 22px;
+}
+
+.project-info h3 {
+    margin-bottom: 10px;
+}
+
+.project-info p {
+    color: var(--grey);
+    font-size: 14px;
+}
+
+/* CONTACT */
+
+.contact-box {
+    background: #171717;
+    padding: 40px;
+    text-align: center;
+    border: 1px solid #333;
+}
+
+.contact-box h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.contact-box span {
+    color: var(--yellow);
+}
+
+/* FOOTER */
 
 footer {
     text-align: center;
-    padding: 30px;
-    background: #111827;
-    color: #94a3b8;
+    padding: 25px;
+    color: #777;
+    border-top: 1px solid #292929;
+    font-size: 13px;
+}
+
+@media(max-width: 650px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 8px;
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 80px 7%;
+    }
+
+    section {
+        padding: 65px 7%;
+    }
+
+    .section-title {
+        font-size: 29px;
+    }
 }
 </style>
 </head>
 
 <body>
 
+<!-- NAVIGATION -->
+
 <header>
-    <h2>VISHAL BAGUL</h2>
+    <div class="logo">VB. ENGINEERING</div>
+
     <nav>
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
+        <a href="#about">ABOUT</a>
+        <a href="#skills">SKILLS</a>
+        <a href="#projects">PROJECTS</a>
+        <a href="#contact">CONTACT</a>
     </nav>
 </header>
 
+<!-- HERO SECTION -->
+
 <div class="hero">
-    <h1>Mechanical Engineering <span>Portfolio</span></h1>
-    <p>SolidWorks | 3D CAD Modelling | Mechanical Design</p>
-    <p>Designing ideas into engineering models.</p>
+
+    <div class="tag">MECHANICAL ENGINEERING PORTFOLIO</div>
+
+    <h1>
+        DESIGNING IDEAS.<br>
+        <span>ENGINEERING</span> SOLUTIONS.
+    </h1>
+
+    <p>
+        Hi, I'm Vishal Bagul.
+        A Mechanical Engineering student interested in
+        3D CAD Modelling, Mechanical Design and Product Development.
+    </p>
+
+    <div class="buttons">
+        <a href="#projects" class="btn">EXPLORE PROJECTS</a>
+        <a href="#about" class="btn btn-outline">ABOUT ME</a>
+    </div>
+
 </div>
 
+<!-- ABOUT -->
+
 <section id="about">
-    <h2>About Me</h2>
-    <p>
-        I am a Mechanical Engineering student interested in
-        CAD modelling, product design, machine design and
-        mechanical engineering.
-    </p>
+
+    <div class="section-label">01 / INTRODUCTION</div>
+
+    <h2 class="section-title">ABOUT <span>ME</span></h2>
+
+    <div class="about-box">
+
+        <p>
+            I am a Mechanical Engineering student passionate
+            about mechanical design and engineering.
+            I am exploring the world of CAD modelling,
+            product development, machine design and
+            engineering drawings through practical projects.
+            My goal is to develop strong technical skills
+            and turn engineering concepts into real designs.
+        </p>
+
+    </div>
+
 </section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+    <div class="section-label">02 / EXPERTISE</div>
+
+    <h2 class="section-title">TOOLS & <span>SKILLS</span></h2>
+
+    <div class="skills">
+
+        <div class="skill">
+            <h3>SolidWorks</h3>
+            <p>3D Part Modelling & Assembly Design</p>
+        </div>
+
+        <div class="skill">
+            <h3>CAD Design</h3>
+            <p>Mechanical Component Modelling</p>
+        </div>
+
+        <div class="skill">
+            <h3>Engineering Drawing</h3>
+            <p>2D Drawings & Technical Documentation</p>
+        </div>
+
+        <div class="skill">
+            <h3>Mechanical Design</h3>
+            <p>Machine Components & Product Design</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROJECTS -->
 
 <section id="projects">
-    <h2>My CAD Projects</h2>
 
-    <div class="project">
-        <h3>Project 01 - Coming Soon</h3>
-        <p>My SolidWorks CAD projects will be showcased here.</p>
+    <div class="section-label">03 / MY WORK</div>
+
+    <h2 class="section-title">FEATURED <span>PROJECTS</span></h2>
+
+    <div class="projects">
+
+        <div class="project">
+
+            <div class="project-image">
+                CAD MODEL 01
+            </div>
+
+            <div class="project-info">
+                <h3>Project Coming Soon</h3>
+                <p>
+                    My SolidWorks 3D modelling project
+                    will be showcased here.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="project">
+
+            <div class="project-image">
+                CAD MODEL 02
+            </div>
+
+            <div class="project-info">
+                <h3>Project Coming Soon</h3>
+                <p>
+                    Mechanical component and
+                    assembly design.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="project">
+
+            <div class="project-image">
+                CAD MODEL 03
+            </div>
+
+            <div class="project-info">
+                <h3>Project Coming Soon</h3>
+                <p>
+                    Engineering drawings and
+                    product development.
+                </p>
+            </div>
+
+        </div>
+
     </div>
 
-    <div class="project">
-        <h3>Project 02 - Coming Soon</h3>
-        <p>Mechanical component design and 3D assemblies.</p>
-    </div>
 </section>
 
+<!-- CONTACT -->
+
 <section id="contact">
-    <h2>Contact</h2>
-    <p>GitHub: github.com/Vishal-Bagul</p>
+
+    <div class="contact-box">
+
+        <h2>LET'S <span>CONNECT</span></h2>
+
+        <p>Mechanical Engineering | CAD | Product Design</p>
+
+        <br>
+
+        <a href="https://github.com/Vishal-Bagul"
+           class="btn" target="_blank">
+           MY GITHUB
+        </a>
+
+    </div>
+
 </section>
 
 <footer>
