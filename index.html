@@ -1,490 +1,697 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Vishal Bagul | Mechanical Design Portfolio</title>
-
+<meta name="claude:search" content="Personal engineering portfolio for a mechanical engineering student, in black and industrial yellow. Sections cover SolidWorks CAD projects, ANSYS simulation projects, certifications, skills and contact links. Minimal, premium, responsive layout with easy-to-edit project and certificate lists.">
+<meta name="description" content="Vishal Bagul - Mechanical Engineering student focused on SolidWorks CAD modelling, ANSYS simulation and mechanical design.">
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-}
-
 :root {
     --yellow: #facc15;
+    --yellow-dim: #c9a40f;
     --black: #090909;
-    --card: #171717;
-    --grey: #a3a3a3;
+    --charcoal: #121212;
+    --card: #181818;
+    --line: #2a2a2a;
+    --white: #f5f5f5;
+    --grey: #a8a8a8;
+    --radius: 6px;
+    --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
 }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 
 body {
-    font-family: Arial, sans-serif;
+    font-family: var(--font);
     background: var(--black);
-    color: white;
-    line-height: 1.6;
+    color: var(--white);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
 }
 
-/* NAVBAR */
+a { color: inherit; }
+img { max-width: 100%; display: block; }
 
+:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
+
+.skip-link {
+    position: absolute; left: 16px; top: -60px;
+    background: var(--yellow); color: #000; padding: 10px 16px;
+    font-weight: 700; z-index: 200; text-decoration: none;
+}
+.skip-link:focus { top: 12px; }
+
+.container { width: min(1120px, 100% - 48px); margin-inline: auto; }
+
+/* ---------- HEADER ---------- */
 header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 22px 8%;
-    background: #111;
-    border-bottom: 1px solid #292929;
-    position: sticky;
-    top: 0;
-    z-index: 100;
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(9, 9, 9, 0.96);
+    border-bottom: 1px solid var(--line);
 }
-
+.nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+}
 .logo {
-    font-size: 23px;
-    font-weight: bold;
-    color: var(--yellow);
-    letter-spacing: 1px;
+    font-weight: 800; letter-spacing: 2px; font-size: 18px;
+    color: var(--yellow); text-decoration: none;
 }
-
+nav ul { list-style: none; display: flex; gap: 6px; }
 nav a {
-    color: white;
-    text-decoration: none;
-    margin-left: 25px;
-    font-size: 14px;
-    transition: 0.3s;
+    display: block; padding: 8px 12px; font-size: 13px; letter-spacing: 1.5px;
+    text-decoration: none; color: var(--grey);
+    transition: color .2s ease;
+}
+nav a:hover, nav a[aria-current="true"] { color: var(--yellow); }
+.menu-btn {
+    display: none; background: none; border: 1px solid var(--line);
+    color: var(--white); width: 44px; height: 44px; border-radius: var(--radius);
+    cursor: pointer; font-size: 20px; line-height: 1;
 }
 
-nav a:hover {
-    color: var(--yellow);
-}
-
-/* HERO */
-
-.hero {
-    min-height: 580px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 100px 10%;
-    background:
-    radial-gradient(circle at 80% 50%, #29200a 0%, transparent 40%),
-    #090909;
-}
-
-.tag {
-    color: var(--yellow);
-    letter-spacing: 3px;
-    font-size: 13px;
-    font-weight: bold;
-    margin-bottom: 20px;
-}
-
-.hero h1 {
-    font-size: clamp(40px, 7vw, 75px);
-    line-height: 1.1;
-    max-width: 850px;
-}
-
-.hero h1 span {
-    color: var(--yellow);
-}
-
-.hero p {
-    color: var(--grey);
-    font-size: 17px;
-    margin-top: 25px;
-    max-width: 600px;
-}
-
-.buttons {
-    margin-top: 35px;
-}
-
+/* ---------- BUTTONS ---------- */
 .btn {
-    display: inline-block;
-    padding: 13px 25px;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 26px; font-weight: 700; font-size: 14px; letter-spacing: 1.2px;
+    text-decoration: none; text-transform: uppercase;
+    background: var(--yellow); color: #000; border: 1px solid var(--yellow);
+    border-radius: var(--radius); cursor: pointer; font-family: inherit;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.btn:hover { background: transparent; color: var(--yellow); }
+.btn-outline { background: transparent; color: var(--white); border-color: #4a4a4a; }
+.btn-outline:hover { border-color: var(--yellow); color: var(--yellow); }
+.btn-small { padding: 9px 16px; font-size: 12px; }
+.btn[aria-disabled="true"] {
+    background: transparent; color: #8a8a8a; border-color: var(--line);
+    cursor: default; pointer-events: none;
+}
+
+/* ---------- HERO ---------- */
+.hero {
+    position: relative; overflow: hidden;
+    padding: 130px 0 110px;
+    border-bottom: 1px solid var(--line);
+    background-color: var(--black);
+    background-image:
+        linear-gradient(to right, rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+}
+.hero::after {
+    content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 6px;
     background: var(--yellow);
-    color: black;
-    text-decoration: none;
-    font-weight: bold;
-    margin-right: 12px;
-    border: 1px solid var(--yellow);
-    transition: 0.3s;
 }
-
-.btn:hover {
-    background: transparent;
-    color: var(--yellow);
+.eyebrow {
+    font-family: var(--mono); font-size: 12px; letter-spacing: 3px;
+    color: var(--yellow); text-transform: uppercase; margin-bottom: 22px;
 }
-
-.btn-outline {
-    background: transparent;
-    color: var(--yellow);
+.hero h1 {
+    font-size: clamp(36px, 6vw, 64px); line-height: 1.08; font-weight: 800;
+    letter-spacing: -0.5px; max-width: 800px; text-transform: uppercase;
 }
-
-/* SECTIONS */
-
-section {
-    padding: 85px 10%;
+.hero h1 span { color: var(--yellow); }
+.hero p.lead {
+    margin-top: 26px; max-width: 580px; color: var(--grey); font-size: 18px;
 }
+.hero p.lead strong { color: var(--white); font-weight: 600; }
+.hero-tools { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 38px; }
 
+/* ---------- CHIPS ---------- */
+.chip {
+    display: inline-block; font-family: var(--mono); font-size: 12px;
+    padding: 4px 10px; border: 1px solid #3a3a3a; border-radius: 3px;
+    color: #d6d6d6; background: transparent;
+}
+.chip.accent { border-color: var(--yellow); color: var(--yellow); }
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ---------- SECTIONS ---------- */
+section { padding: 96px 0; }
+section.alt { background: var(--charcoal); border-block: 1px solid var(--line); }
+.section-head { margin-bottom: 48px; max-width: 640px; }
 .section-label {
-    color: var(--yellow);
-    font-size: 13px;
-    letter-spacing: 3px;
-    margin-bottom: 10px;
+    font-family: var(--mono); font-size: 12px; letter-spacing: 3px;
+    color: var(--yellow); margin-bottom: 12px;
 }
-
 .section-title {
-    font-size: 36px;
-    margin-bottom: 35px;
+    font-size: clamp(28px, 4vw, 38px); line-height: 1.15; font-weight: 800;
+    text-transform: uppercase; letter-spacing: -0.3px;
+}
+.section-title span { color: var(--yellow); }
+.section-intro { margin-top: 14px; color: var(--grey); }
+
+/* ---------- ABOUT ---------- */
+.about-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; }
+.about-text {
+    background: var(--card); border: 1px solid var(--line);
+    border-left: 3px solid var(--yellow); border-radius: var(--radius);
+    padding: 36px;
+}
+.about-text p { color: #cfcfcf; }
+.about-text p + p { margin-top: 16px; }
+.facts {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 28px; list-style: none;
+}
+.facts li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.facts li:first-child { padding-top: 0; }
+.facts li:last-child { border: 0; padding-bottom: 0; }
+.facts small {
+    display: block; font-family: var(--mono); font-size: 11px;
+    letter-spacing: 2px; color: var(--yellow); text-transform: uppercase;
 }
 
-.section-title span {
-    color: var(--yellow);
+/* ---------- SKILLS ---------- */
+.skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.skill-group {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 30px;
+    transition: border-color .25s ease;
+}
+.skill-group:hover { border-color: var(--yellow); }
+.skill-group .num { font-family: var(--mono); font-size: 12px; color: var(--yellow); letter-spacing: 2px; }
+.skill-group h3 {
+    margin: 8px 0 20px; font-size: 15px; letter-spacing: 2px; text-transform: uppercase;
+}
+.skill-group ul { list-style: none; }
+.skill-group li {
+    padding: 10px 0 10px 20px; position: relative; color: #cfcfcf;
+    border-top: 1px solid var(--line); font-size: 15px;
+}
+.skill-group li::before {
+    content: ""; position: absolute; left: 0; top: 19px;
+    width: 8px; height: 8px; background: var(--yellow);
 }
 
-/* ABOUT */
-
-.about-box {
-    background: var(--card);
-    padding: 35px;
-    border-left: 4px solid var(--yellow);
-    border-radius: 5px;
+/* ---------- MEDIA PLACEHOLDER ---------- */
+.media {
+    position: relative; aspect-ratio: 16 / 10; background: #202020;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+    border-bottom: 1px solid var(--line);
 }
-
-.about-box p {
-    color: #c4c4c4;
-    max-width: 850px;
+.media img { width: 100%; height: 100%; object-fit: cover; }
+.media .ph {
+    font-family: var(--mono); font-size: 12px; letter-spacing: 2px;
+    color: #8c8c8c; text-transform: uppercase; text-align: center; padding: 12px;
+    background-image:
+        linear-gradient(to right, rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size: 24px 24px;
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
 }
+.media .ph b { color: var(--yellow); font-weight: 700; display: block; margin-bottom: 4px; }
 
-/* SKILLS */
-
-.skills {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 18px;
+/* ---------- PROJECT CARDS ---------- */
+.card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.card {
+    display: flex; flex-direction: column;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); overflow: hidden;
+    transition: border-color .25s ease, transform .25s ease;
 }
-
-.skill {
-    background: var(--card);
-    padding: 25px;
-    border: 1px solid #292929;
-    transition: 0.3s;
+.card:hover { border-color: var(--yellow); transform: translateY(-3px); }
+.card-body { padding: 24px; display: flex; flex-direction: column; gap: 16px; flex: 1; }
+.card-body h3 { font-size: 19px; line-height: 1.3; }
+.card-body p { color: var(--grey); font-size: 15px; }
+.card-label {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+    color: var(--yellow); text-transform: uppercase; margin-bottom: 8px;
 }
+.feature-list { list-style: none; }
+.feature-list li { position: relative; padding-left: 18px; font-size: 14px; color: #cfcfcf; margin-bottom: 5px; }
+.feature-list li::before { content: ""; position: absolute; left: 0; top: 9px; width: 8px; height: 2px; background: var(--yellow); }
+.card-actions { margin-top: auto; padding-top: 6px; }
 
-.skill:hover {
-    border-color: var(--yellow);
-    transform: translateY(-5px);
-}
-
-.skill h3 {
-    color: var(--yellow);
-    margin-bottom: 8px;
-}
-
-.skill p {
-    color: var(--grey);
-    font-size: 14px;
-}
-
-/* PROJECTS */
-
-.projects {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 22px;
-}
-
-.project {
-    background: var(--card);
-    border: 1px solid #292929;
+/* ---------- ANSYS ---------- */
+.sim-list { display: grid; gap: 28px; }
+.sim {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
     overflow: hidden;
-    transition: 0.3s;
 }
-
-.project:hover {
-    transform: translateY(-6px);
-    border-color: var(--yellow);
+.sim-head {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap;
+    padding: 28px 30px; border-bottom: 1px solid var(--line);
 }
-
-.project-image {
-    height: 190px;
-    background: #252525;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--yellow);
-    font-size: 18px;
-    font-weight: bold;
+.sim-head h3 { font-size: 22px; margin-bottom: 10px; }
+.sim-head p { color: var(--grey); max-width: 640px; font-size: 15px; }
+.sim-shots { display: grid; grid-template-columns: repeat(4, 1fr); }
+.shot { border-right: 1px solid var(--line); }
+.shot:last-child { border-right: 0; }
+.shot figcaption { padding: 14px 16px 18px; font-size: 13px; color: var(--grey); }
+.shot figcaption b {
+    display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+    color: var(--yellow); text-transform: uppercase; margin-bottom: 4px; font-weight: 600;
 }
+.shot .value { color: var(--white); font-weight: 600; display: block; }
+.sim-notes { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+.sim-notes > div { padding: 24px 30px; }
+.sim-notes > div + div { border-left: 1px solid var(--line); }
+.empty-note { color: #8c8c8c; font-size: 14px; font-style: italic; }
+.sim-foot { padding: 0 30px 28px; }
 
-.project-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+/* ---------- CERTIFICATES ---------- */
+.cert .media { aspect-ratio: 4 / 3; }
+.meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--grey); }
+.meta .issuer { color: var(--white); font-weight: 600; }
+.meta .date { font-family: var(--mono); }
+.cert.placeholder { border-style: dashed; }
+.cert.placeholder:hover { transform: none; }
+
+/* ---------- CONTACT ---------- */
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.contact-item {
+    display: block; text-decoration: none;
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 28px; transition: border-color .25s ease;
 }
-
-.project-info {
-    padding: 22px;
+.contact-item:hover { border-color: var(--yellow); }
+.contact-item small {
+    display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+    color: var(--yellow); text-transform: uppercase; margin-bottom: 8px;
 }
-
-.project-info h3 {
-    margin-bottom: 10px;
-}
-
-.project-info p {
-    color: var(--grey);
-    font-size: 14px;
-}
-
-/* CONTACT */
-
-.contact-box {
-    background: #171717;
-    padding: 40px;
-    text-align: center;
-    border: 1px solid #333;
-}
-
-.contact-box h2 {
-    font-size: 30px;
-    margin-bottom: 15px;
-}
-
-.contact-box span {
-    color: var(--yellow);
-}
-
-/* FOOTER */
+.contact-item strong { font-size: 18px; word-break: break-word; }
+.contact-item span { display: block; color: var(--grey); font-size: 14px; margin-top: 4px; }
 
 footer {
-    text-align: center;
-    padding: 25px;
-    color: #777;
-    border-top: 1px solid #292929;
-    font-size: 13px;
+    text-align: center; padding: 28px 20px; color: #8c8c8c;
+    border-top: 1px solid var(--line); font-size: 13px;
 }
 
-@media(max-width: 650px) {
-    header {
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    nav a {
-        margin: 0 8px;
-        font-size: 12px;
-    }
-
-    .hero {
-        padding: 80px 7%;
-    }
-
-    section {
-        padding: 65px 7%;
-    }
-
-    .section-title {
-        font-size: 29px;
-    }
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1000px) {
+    .card-grid, .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    .sim-shots { grid-template-columns: repeat(2, 1fr); }
+    .shot:nth-child(2) { border-right: 0; }
+    .shot:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .about-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+    .menu-btn { display: block; }
+    nav { position: absolute; left: 0; right: 0; top: 68px; background: var(--black); border-bottom: 1px solid var(--line); display: none; }
+    nav.open { display: block; }
+    nav ul { flex-direction: column; padding: 10px 24px 18px; gap: 0; }
+    nav a { padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .card-grid, .skills-grid { grid-template-columns: 1fr; }
+    .sim-notes { grid-template-columns: 1fr; }
+    .sim-notes > div + div { border-left: 0; border-top: 1px solid var(--line); }
+    section { padding: 72px 0; }
+    .hero { padding: 90px 0 80px; }
+    .hero::after { width: 4px; }
+    .about-text, .skill-group { padding: 24px; }
+}
+@media (max-width: 480px) {
+    .sim-shots { grid-template-columns: 1fr; }
+    .shot { border-right: 0; border-bottom: 1px solid var(--line); }
+    .shot:last-child { border-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 </style>
 </head>
 
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <!-- NAVIGATION -->
-
 <header>
-    <div class="logo">VISHAL BAGUL</div>
-
-    <nav>
-        <a href="#about">ABOUT</a>
-        <a href="#skills">SKILLS</a>
-        <a href="#projects">PROJECTS</a>
-        <a href="#contact">CONTACT</a>
-    </nav>
+    <div class="container nav-inner">
+        <a href="#top" class="logo">VISHAL BAGUL</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="siteNav">&#9776;</button>
+        <nav id="siteNav" aria-label="Main">
+            <ul>
+                <li><a href="#about">ABOUT</a></li>
+                <li><a href="#skills">SKILLS</a></li>
+                <li><a href="#projects">PROJECTS</a></li>
+                <li><a href="#simulation">SIMULATION</a></li>
+                <li><a href="#certifications">CERTIFICATES</a></li>
+                <li><a href="#contact">CONTACT</a></li>
+            </ul>
+        </nav>
+    </div>
 </header>
 
-<!-- HERO SECTION -->
+<main id="main">
 
-<div class="hero">
-
-    <div class="tag">MECHANICAL ENGINEERING PORTFOLIO</div>
-
-    <h1>
-        DESIGNING IDEAS.<br>
-        <span>ENGINEERING</span> SOLUTIONS.
-    </h1>
-
-    <p>
-        Hi, I'm Vishal Bagul.
-        A Mechanical Engineering student interested in
-        3D CAD Modelling, Mechanical Design and Product Development.
-    </p>
-
-    <div class="buttons">
-        <a href="#projects" class="btn">EXPLORE PROJECTS</a>
-        <a href="#about" class="btn btn-outline">ABOUT ME</a>
+<!-- HERO -->
+<div class="hero" id="top">
+    <div class="container">
+        <div class="eyebrow">Mechanical Engineering Student</div>
+        <h1>Designing ideas.<br><span>Engineering</span> solutions.</h1>
+        <p class="lead">
+            Hi, I'm Vishal Bagul. A mechanical engineering student focused on
+            <strong>3D CAD modelling</strong>, mechanical design and product development,
+            working with <strong>SolidWorks</strong> and <strong>ANSYS</strong>.
+        </p>
+        <div class="hero-tools">
+            <span class="chip accent">SolidWorks</span>
+            <span class="chip accent">ANSYS Workbench</span>
+        </div>
+        <div class="hero-actions">
+            <a href="#projects" class="btn">View Projects</a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
     </div>
-
 </div>
 
 <!-- ABOUT -->
-
 <section id="about">
-
-    <div class="section-label">01 / INTRODUCTION</div>
-
-    <h2 class="section-title">ABOUT <span>ME</span></h2>
-
-    <div class="about-box">
-
-        <p>
-            I am a Mechanical Engineering student passionate
-            about mechanical design and engineering.
-            I am exploring the world of CAD modelling,
-            product development, machine design and
-            engineering drawings through practical projects.
-            My goal is to develop strong technical skills
-            and turn engineering concepts into real designs.
-        </p>
-
+    <div class="container">
+        <div class="section-head">
+            <div class="section-label">01 / INTRODUCTION</div>
+            <h2 class="section-title">About <span>me</span></h2>
+        </div>
+        <div class="about-grid">
+            <div class="about-text">
+                <p>
+                    I am a third-year Mechanical Engineering student passionate about
+                    mechanical design and engineering. I am exploring CAD modelling,
+                    product development, machine design and engineering drawings
+                    through practical projects.
+                </p>
+                <p>
+                    I'm also building a foundation in simulation, using ANSYS to study how
+                    designs respond to loads. My goal is to develop strong technical skills
+                    and turn engineering concepts into real designs.
+                </p>
+            </div>
+            <ul class="facts">
+                <li><small>Studying</small>Mechanical Engineering, 3rd year</li>
+                <li><small>Interests</small>CAD design, mechanical systems, simulation</li>
+                <li><small>Software</small>SolidWorks, ANSYS Workbench</li>
+            </ul>
+        </div>
     </div>
-
 </section>
 
 <!-- SKILLS -->
-
-<section id="skills">
-
-    <div class="section-label">02 / EXPERTISE</div>
-
-    <h2 class="section-title">TOOLS & <span>SKILLS</span></h2>
-
-    <div class="skills">
-
-        <div class="skill">
-            <h3>SolidWorks</h3>
-            <p>3D Part Modelling & Assembly Design</p>
+<section id="skills" class="alt">
+    <div class="container">
+        <div class="section-head">
+            <div class="section-label">02 / EXPERTISE</div>
+            <h2 class="section-title">Technical <span>skills</span></h2>
         </div>
-
-        <div class="skill">
-            <h3>CAD Design</h3>
-            <p>Mechanical Component Modelling</p>
-        </div>
-
-        <div class="skill">
-            <h3>Engineering Drawing</h3>
-            <p>2D Drawings & Technical Documentation</p>
-        </div>
-
-        <div class="skill">
-            <h3>Mechanical Design</h3>
-            <p>Machine Components & Product Design</p>
-        </div>
-
+        <div class="skills-grid" id="skillsGrid"></div>
     </div>
-
 </section>
 
 <!-- PROJECTS -->
-
 <section id="projects">
-
-    <div class="section-label">03 / MY WORK</div>
-
-    <h2 class="section-title">FEATURED <span>PROJECTS</span></h2>
-
-    <div class="projects">
-
-        <div class="project">
-
-            <div class="project-image">
-                CAD MODEL 01
-            </div>
-
-            <div class="project-info">
-                <h3>Project Coming Soon</h3>
-                <p>
-                    My SolidWorks 3D modelling project
-                    will be showcased here.
-                </p>
-            </div>
-
+    <div class="container">
+        <div class="section-head">
+            <div class="section-label">03 / MY WORK</div>
+            <h2 class="section-title">Featured <span>projects</span></h2>
+            <p class="section-intro">SolidWorks modelling work. Details and renders are added as each project is completed.</p>
         </div>
-
-        <div class="project">
-
-            <div class="project-image">
-                CAD MODEL 02
-            </div>
-
-            <div class="project-info">
-                <h3>Project Coming Soon</h3>
-                <p>
-                    Mechanical component and
-                    assembly design.
-                </p>
-            </div>
-
-        </div>
-
-        <div class="project">
-
-            <div class="project-image">
-                CAD MODEL 03
-            </div>
-
-            <div class="project-info">
-                <h3>Project Coming Soon</h3>
-                <p>
-                    Engineering drawings and
-                    product development.
-                </p>
-            </div>
-
-        </div>
-
+        <div class="card-grid" id="projectGrid"></div>
     </div>
+</section>
 
+<!-- ANSYS -->
+<section id="simulation" class="alt">
+    <div class="container">
+        <div class="section-head">
+            <div class="section-label">04 / SIMULATION</div>
+            <h2 class="section-title">ANSYS &amp; simulation <span>projects</span></h2>
+            <p class="section-intro">Each study documents the model, mesh, boundary conditions, results and what I observed.</p>
+        </div>
+        <div class="sim-list" id="simList"></div>
+    </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+    <div class="container">
+        <div class="section-head">
+            <div class="section-label">05 / CREDENTIALS</div>
+            <h2 class="section-title">Certifications &amp; <span>achievements</span></h2>
+        </div>
+        <div class="card-grid" id="certGrid"></div>
+    </div>
 </section>
 
 <!-- CONTACT -->
-
-<section id="contact">
-
-    <div class="contact-box">
-
-        <h2>LET'S <span>CONNECT</span></h2>
-
-        <p>Mechanical Engineering | CAD | Product Design</p>
-
-        <br>
-
-        <a href="https://github.com/Vishal-Bagul"
-           class="btn" target="_blank">
-           MY GITHUB
-        </a>
-        <br><br>
-
-<a href="https://www.linkedin.com/in/vishal-bagul"
-   class="btn" target="_blank">
-   MY LINKEDIN
-</a>
-
+<section id="contact" class="alt">
+    <div class="container">
+        <div class="section-head">
+            <div class="section-label">06 / CONTACT</div>
+            <h2 class="section-title">Let's <span>connect</span></h2>
+            <p class="section-intro">Mechanical Engineering | CAD | Product Design</p>
+        </div>
+        <div class="contact-grid" id="contactGrid"></div>
     </div>
-
 </section>
 
-<footer>
-    © 2026 Vishal Bagul | Mechanical Engineering Portfolio
-</footer>
+</main>
 
+<footer>&copy; 2026 Vishal Bagul | Mechanical Engineering Portfolio</footer>
+
+<script>
+/* =====================================================================
+   EDIT YOUR CONTENT HERE
+   Everything below is the only part you need to change to update the site.
+   Leave a field empty ("" or []) and that part is hidden or shows a
+   placeholder. Image paths are relative, e.g. "images/gearbox.png".
+   If an image file is missing, a neat placeholder is shown instead.
+   ===================================================================== */
+
+const CONTACT = {
+    email: "",   // e.g. "yourname@gmail.com" - shown as a card once filled in
+    linkedin: "https://www.linkedin.com/in/vishal-bagul",
+    github: "https://github.com/Vishal-Bagul"
+};
+
+const SKILLS = [
+    { title: "CAD & Design", items: ["SOLIDWORKS", "3D Part Modelling", "Assembly Modelling", "Engineering Drawing"] },
+    { title: "Simulation & Analysis", items: ["ANSYS Workbench", "Static Structural Analysis", "FEA Fundamentals", "Stress and Deformation Analysis"] },
+    { title: "Other Skills", items: ["Engineering Mathematics", "Mechanical Design Fundamentals"] }
+];
+
+/* SolidWorks projects. Add a new object to add a project. */
+const PROJECTS = [
+    {
+        title: "Project Coming Soon",
+        image: "",                 // e.g. "images/project1.png"
+        description: "My SolidWorks 3D modelling project will be showcased here.",
+        tools: ["SolidWorks"],
+        features: [],              // e.g. ["Parametric sketches", "Multi-part assembly"]
+        link: "",                  // e.g. a GitHub folder or drive link
+        label: "CAD Model 01"
+    },
+    {
+        title: "Project Coming Soon",
+        image: "",
+        description: "Mechanical component and assembly design.",
+        tools: ["SolidWorks"],
+        features: [],
+        link: "",
+        label: "CAD Model 02"
+    },
+    {
+        title: "Project Coming Soon",
+        image: "",
+        description: "Engineering drawings and product development.",
+        tools: ["SolidWorks"],
+        features: [],
+        link: "",
+        label: "CAD Model 03"
+    }
+];
+
+/* ANSYS studies. Copy the object to add another study. */
+const SIMULATIONS = [
+    {
+        title: "Simulation Project Title",
+        description: "",
+        tools: ["ANSYS Workbench", "Static Structural"],
+        geometry:    { image: "", caption: "" },               // model screenshot
+        mesh:        { image: "", caption: "" },               // meshing screenshot
+        stress:      { image: "", caption: "", value: "" },    // e.g. value: "Max von Mises: __ MPa"
+        deformation: { image: "", caption: "", value: "" },    // e.g. value: "Max: __ mm"
+        boundaryConditions: [],   // e.g. ["Fixed support on face A", "Force 500 N on face B"]
+        observations: [],         // short engineering notes
+        link: ""
+    }
+];
+
+/* Certificates. Add one object per certificate. */
+const CERTIFICATES = [
+    // {
+    //     title: "Course or certification title",
+    //     issuer: "Issuing organisation",
+    //     date: "Month YYYY",
+    //     image: "images/cert1.png",
+    //     skills: ["Skill one", "Skill two"],
+    //     link: "https://link-to-certificate"
+    // }
+];
+
+/* ======================= RENDERING (no need to edit) ======================= */
+
+function el(tag, attrs, children) {
+    const node = document.createElement(tag);
+    for (const k in (attrs || {})) {
+        if (k === "text") node.textContent = attrs[k];
+        else if (k === "class") node.className = attrs[k];
+        else node.setAttribute(k, attrs[k]);
+    }
+    (children || []).forEach(c => c && node.appendChild(c));
+    return node;
+}
+
+function chips(list, accent) {
+    if (!list || !list.length) return null;
+    return el("div", { class: "chip-row" }, list.map(t => el("span", { class: "chip" + (accent ? " accent" : ""), text: t })));
+}
+
+function media(image, alt, label, ratioClass) {
+    const box = el("div", { class: "media" + (ratioClass ? " " + ratioClass : "") });
+    const ph = el("div", { class: "ph" }, [el("div", {}, [el("b", { text: label || "Image" }), document.createTextNode("Image to be added")])]);
+    box.appendChild(ph);
+    if (image) {
+        const img = el("img", { src: image, alt: alt, loading: "lazy" });
+        img.addEventListener("load", () => ph.remove());
+        img.addEventListener("error", () => img.remove());
+        box.appendChild(img);
+    }
+    return box;
+}
+
+function linkButton(url, text) {
+    if (url) return el("a", { class: "btn btn-small", href: url, target: "_blank", rel: "noopener", text: text });
+    return el("span", { class: "btn btn-small", "aria-disabled": "true", text: text + " (soon)" });
+}
+
+function listBlock(title, items, emptyText) {
+    const wrap = el("div", {}, [el("div", { class: "card-label", text: title })]);
+    if (items && items.length) wrap.appendChild(el("ul", { class: "feature-list" }, items.map(i => el("li", { text: i }))));
+    else wrap.appendChild(el("p", { class: "empty-note", text: emptyText }));
+    return wrap;
+}
+
+/* Skills */
+const skillsGrid = document.getElementById("skillsGrid");
+SKILLS.forEach((g, i) => {
+    skillsGrid.appendChild(el("div", { class: "skill-group" }, [
+        el("div", { class: "num", text: String(i + 1).padStart(2, "0") }),
+        el("h3", { text: g.title }),
+        el("ul", {}, g.items.map(s => el("li", { text: s })))
+    ]));
+});
+
+/* Projects */
+const projectGrid = document.getElementById("projectGrid");
+PROJECTS.forEach(p => {
+    const body = el("div", { class: "card-body" }, [
+        el("h3", { text: p.title }),
+        el("p", { text: p.description })
+    ]);
+    if (p.tools && p.tools.length) body.appendChild(el("div", {}, [el("div", { class: "card-label", text: "Tools used" }), chips(p.tools, true)]));
+    if (p.features && p.features.length) body.appendChild(el("div", {}, [el("div", { class: "card-label", text: "Key engineering features" }), el("ul", { class: "feature-list" }, p.features.map(f => el("li", { text: f })))]));
+    body.appendChild(el("div", { class: "card-actions" }, [linkButton(p.link, "View Project")]));
+    projectGrid.appendChild(el("article", { class: "card" }, [media(p.image, p.title + " render", p.label || "CAD Render"), body]));
+});
+
+/* Simulations */
+const simList = document.getElementById("simList");
+SIMULATIONS.forEach(s => {
+    const head = el("div", { class: "sim-head" }, [
+        el("div", {}, [
+            el("h3", { text: s.title }),
+            s.description ? el("p", { text: s.description }) : el("p", { class: "empty-note", text: "Short project description to be added." })
+        ]),
+        chips(s.tools, true)
+    ]);
+
+    function shot(label, d, withValue) {
+        const cap = el("figcaption", {}, [el("b", { text: label })]);
+        if (withValue) cap.appendChild(el("span", { class: "value", text: d.value || "Result value to be added" }));
+        cap.appendChild(document.createTextNode(d.caption || (withValue ? "" : "Caption to be added")));
+        return el("figure", { class: "shot" }, [media(d.image, label, label), cap]);
+    }
+
+    const shots = el("div", { class: "sim-shots" }, [
+        shot("Geometry / Model", s.geometry, false),
+        shot("Meshing", s.mesh, false),
+        shot("Stress Analysis", s.stress, true),
+        shot("Total Deformation", s.deformation, true)
+    ]);
+
+    const notes = el("div", { class: "sim-notes" }, [
+        el("div", {}, [listBlock("Boundary conditions", s.boundaryConditions, "Supports, loads and constraints to be added.")]),
+        el("div", {}, [listBlock("Engineering observations", s.observations, "Short observations to be added.")])
+    ]);
+
+    const card = el("article", { class: "sim" }, [head, shots, notes]);
+    if (s.link) card.appendChild(el("div", { class: "sim-foot" }, [linkButton(s.link, "View Full Study")]));
+    simList.appendChild(card);
+});
+
+/* Certificates */
+const certGrid = document.getElementById("certGrid");
+if (CERTIFICATES.length) {
+    CERTIFICATES.forEach(c => {
+        const body = el("div", { class: "card-body" }, [
+            el("h3", { text: c.title }),
+            el("div", { class: "meta" }, [
+                el("span", { class: "issuer", text: c.issuer || "" }),
+                el("span", { class: "date", text: c.date || "" })
+            ])
+        ]);
+        if (c.skills && c.skills.length) body.appendChild(el("div", {}, [el("div", { class: "card-label", text: "Skills learned" }), chips(c.skills)]));
+        body.appendChild(el("div", { class: "card-actions" }, [linkButton(c.link, "View Certificate")]));
+        certGrid.appendChild(el("article", { class: "card cert" }, [media(c.image, c.title + " certificate", "Certificate", ""), body]));
+    });
+} else {
+    const body = el("div", { class: "card-body" }, [
+        el("h3", { text: "Certificates coming soon" }),
+        el("p", { text: "Course and certification details will appear here, with the issuing organisation, completion date and skills learned." }),
+        el("div", { class: "card-actions" }, [linkButton("", "View Certificate")])
+    ]);
+    certGrid.appendChild(el("article", { class: "card cert placeholder" }, [media("", "", "Certificate"), body]));
+}
+
+/* Contact */
+const contactGrid = document.getElementById("contactGrid");
+function contactItem(label, value, note, href) {
+    const a = el("a", { class: "contact-item", href: href });
+    if (/^https?:/.test(href)) { a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener"); }
+    a.appendChild(el("small", { text: label }));
+    a.appendChild(el("strong", { text: value }));
+    a.appendChild(el("span", { text: note }));
+    contactGrid.appendChild(a);
+}
+if (CONTACT.email) contactItem("Email", CONTACT.email, "Best for opportunities and enquiries", "mailto:" + CONTACT.email);
+if (CONTACT.linkedin) contactItem("LinkedIn", "Vishal Bagul", "Professional profile", CONTACT.linkedin);
+if (CONTACT.github) contactItem("GitHub", "Vishal-Bagul", "Code and project files", CONTACT.github);
+
+/* Mobile menu + active link */
+const menuBtn = document.getElementById("menuBtn");
+const siteNav = document.getElementById("siteNav");
+menuBtn.addEventListener("click", () => {
+    const open = siteNav.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", String(open));
+});
+siteNav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+    siteNav.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+}));
+
+if ("IntersectionObserver" in window) {
+    const links = [...siteNav.querySelectorAll("a")];
+    const io = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (e.isIntersecting) links.forEach(l => l.setAttribute("aria-current", String(l.getAttribute("href") === "#" + e.target.id)));
+        });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    document.querySelectorAll("main section[id]").forEach(s => io.observe(s));
+}
+</script>
 </body>
 </html>
